@@ -14,7 +14,7 @@ export const site = {
 
 export const navLinks = [
   { href: "/", label: "خانه" },
-  { href: "/services/company-registration", label: "ثبت شرکت" },
+  { href: "/services/company-registration", label: "ثبت شرکت و موسسه" },
   { href: "/services/company-changes", label: "تغییرات شرکت" },
   { href: "/services/brand-registration", label: "ثبت برند" },
   { href: "/blog", label: "وبلاگ" },

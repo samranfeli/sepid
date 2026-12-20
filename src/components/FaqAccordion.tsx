@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { PlusIcon } from "./icons";
 
-export function FaqAccordion({ items, defaultOpenIndex = -1 }: { items: { q: string; a: string }[]; defaultOpenIndex?: number }) {
+export function FaqAccordion({ items, defaultOpenIndex = -1 }: { items: { q: string; a: ReactNode }[]; defaultOpenIndex?: number }) {
   const [openIndexes, setOpenIndexes] = useState<number[]>(defaultOpenIndex >= 0 ? [defaultOpenIndex] : []);
 
   const toggle = (i: number) =>
@@ -28,7 +28,9 @@ export function FaqAccordion({ items, defaultOpenIndex = -1 }: { items: { q: str
               className={`grid transition-[grid-template-rows] duration-200 ease-in-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-[14.5px] leading-[1.85] text-ink-soft">{item.a}</p>
+                <div className="px-5 pb-5 text-[14.5px] leading-[1.85] text-ink-soft">
+                  {item.a}
+                </div>
               </div>
             </div>
           </div>

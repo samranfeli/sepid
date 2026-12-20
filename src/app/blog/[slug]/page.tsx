@@ -15,7 +15,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  
   const post = getPostBySlug(decodeURIComponent(slug));
+
   if (!post) return {};
   return {
     title: post.title,
@@ -65,29 +67,28 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <article className="pb-16 pt-6 sm:pb-20">
         <Container>
-          <div className="mx-auto max-w-[70ch]">
+          <div className="mx-auto max-w-5xl">
             <div className="flex items-center gap-2.5 text-[13px] text-ink-soft">
               <span className="font-bold text-terracotta-dark">{post.tag}</span>
               <span>·</span>
               <span>{formatDate(post.date)}</span>
             </div>
-            <h1 className="mb-8 mt-3 text-[26px] font-extrabold leading-tight sm:text-[36px]">{post.title}</h1>
+            <h1 className="mb-8 mt-3 text-[26px] font-extrabold leading-tight sm:text-[32px]">{post.title}</h1>
 
             <div className="relative mb-10 aspect-16/7 overflow-hidden rounded-[22px] bg-sage-tint">
               <Image src={post.image} alt={post.title} fill sizes="(min-width: 768px) 70ch, 100vw" className="object-cover" priority />
             </div>
 
             <div className="flex flex-col gap-8">
-              {post.sections.map((section) => (
+              {post.sections?.map((section) => (
                 <div key={section.heading}>
                   <h2 className="mb-3 text-[19px] font-bold">{section.heading}</h2>
-                  {section.body.map((paragraph, i) => (
-                    <p key={i} className="text-[15.5px] leading-[1.95] text-ink-soft">
-                      {paragraph}
-                    </p>
-                  ))}
+                  <div className="text-[15.5px] leading-[1.95] text-ink-soft">
+                    {section.body}
+                  </div>
                 </div>
               ))}
+              {post.content || null}
             </div>
 
             {related.length > 0 && (
